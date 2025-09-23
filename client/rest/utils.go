@@ -28,11 +28,12 @@ import (
 	"io"
 	"math"
 	"net/http"
+	"strconv"
 	"strings"
 	"time"
 
 	"github.com/gofrs/uuid"
-	"github.com/golang-jwt/jwt"
+	"github.com/golang-jwt/jwt/v5"
 	"github.com/youmark/pkcs8"
 )
 
@@ -52,14 +53,14 @@ func NewClientAssertion(tokenUrl string, clientId string, clientCert string, sig
 	} else {
 		iat := time.Now()
 		exp := iat.Add(1 * time.Minute)
-		token := jwt.NewWithClaims(jwt.SigningMethodRS256, jwt.StandardClaims{
-			Audience:  tokenUrl,
-			ExpiresAt: exp.Unix(),
+		token := jwt.NewWithClaims(jwt.SigningMethodRS256, jwt.RegisteredClaims{
+			Audience:  []string{tokenUrl},
+			ExpiresAt: jwt.NewNumericDate(exp),
 			Issuer:    clientId,
-			Id:        jti.String(),
-			NotBefore: iat.Unix(),
+			ID:        jti.String(),
+			NotBefore: jwt.NewNumericDate(iat),
 			Subject:   clientId,
-			IssuedAt:  iat.Unix(),
+			IssuedAt:  jwt.NewNumericDate(iat),
 		})
 
 		token.Header = map[string]interface{}{
@@ -149,4 +150,29 @@ func CopyBody(req *http.Request) ([]byte, error) {
 		}
 	}
 	return body, err
+}
+
+// Authentication response expires_in may be a string of digits or just an int
+type IntOrStringInt int
+
+func (ios *IntOrStringInt) UnmarshalJSON(data []byte) error {
+    // Try unmarshalling as an int first
+    var i int
+    if err := json.Unmarshal(data, &i); err == nil {
+        *ios = IntOrStringInt(i)
+        return nil
+    }
+
+    // If that fails, try unmarshalling as a string
+    var s string
+    if err := json.Unmarshal(data, &s); err == nil {
+        val, convErr := strconv.Atoi(s)
+        if convErr != nil {
+            return convErr
+        }
+        *ios = IntOrStringInt(val)
+        return nil
+    }
+
+    return fmt.Errorf("unable to unmarshal IntOrStringInt field: %s", string(data))
 }
