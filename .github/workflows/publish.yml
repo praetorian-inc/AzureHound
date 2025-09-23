@@ -33,7 +33,12 @@ jobs:
           cache: true
 
       - name: Build
-        run: 'go build -ldflags="-s -w -X github.com/praetorian-inc/AzureHound/v2/constants.Version=${{ env.AZUREHOUND_VERSION }}"'
+        run: |
+          if [ "${{ matrix.os }}" = "windows" ]; then
+            go build -o azurehound.exe -ldflags="-s -w -X github.com/praetorian-inc/AzureHound/v2/constants.Version=${{ env.AZUREHOUND_VERSION }}"
+          else
+            go build -o azurehound -ldflags="-s -w -X github.com/praetorian-inc/AzureHound/v2/constants.Version=${{ env.AZUREHOUND_VERSION }}"
+          fi
         env:
           GOOS: ${{ matrix.os }}
           GOARCH: ${{ matrix.arch }}
