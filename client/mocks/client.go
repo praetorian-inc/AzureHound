@@ -14,11 +14,9 @@ import (
 	json "encoding/json"
 	reflect "reflect"
 
-	query "github.com/bloodhoundad/azurehound/v2/client/query"
-	azure "github.com/bloodhoundad/azurehound/v2/models/azure"
 	client "github.com/praetorian-inc/AzureHound/v2/client"
-	query0 "github.com/praetorian-inc/AzureHound/v2/client/query"
-	azure0 "github.com/praetorian-inc/AzureHound/v2/models/azure"
+	query "github.com/praetorian-inc/AzureHound/v2/client/query"
+	azure "github.com/praetorian-inc/AzureHound/v2/models/azure"
 	gomock "go.uber.org/mock/gomock"
 )
 
@@ -59,10 +57,10 @@ func (mr *MockAzureClientMockRecorder) CloseIdleConnections() *gomock.Call {
 }
 
 // GetAzureADOrganization mocks base method.
-func (m *MockAzureClient) GetAzureADOrganization(ctx context.Context, selectCols []string) (*azure0.Organization, error) {
+func (m *MockAzureClient) GetAzureADOrganization(ctx context.Context, selectCols []string) (*azure.Organization, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "GetAzureADOrganization", ctx, selectCols)
-	ret0, _ := ret[0].(*azure0.Organization)
+	ret0, _ := ret[0].(*azure.Organization)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -74,10 +72,10 @@ func (mr *MockAzureClientMockRecorder) GetAzureADOrganization(ctx, selectCols an
 }
 
 // GetAzureADTenants mocks base method.
-func (m *MockAzureClient) GetAzureADTenants(ctx context.Context, includeAllTenantCategories bool) (azure0.TenantList, error) {
+func (m *MockAzureClient) GetAzureADTenants(ctx context.Context, includeAllTenantCategories bool) (azure.TenantList, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "GetAzureADTenants", ctx, includeAllTenantCategories)
-	ret0, _ := ret[0].(azure0.TenantList)
+	ret0, _ := ret[0].(azure.TenantList)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -89,7 +87,7 @@ func (mr *MockAzureClientMockRecorder) GetAzureADTenants(ctx, includeAllTenantCa
 }
 
 // ListAzureADAppOwners mocks base method.
-func (m *MockAzureClient) ListAzureADAppOwners(ctx context.Context, objectId string, params query0.GraphParams) <-chan client.AzureResult[json.RawMessage] {
+func (m *MockAzureClient) ListAzureADAppOwners(ctx context.Context, objectId string, params query.GraphParams) <-chan client.AzureResult[json.RawMessage] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureADAppOwners", ctx, objectId, params)
 	ret0, _ := ret[0].(<-chan client.AzureResult[json.RawMessage])
@@ -103,10 +101,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureADAppOwners(ctx, objectId, param
 }
 
 // ListAzureADAppRoleAssignments mocks base method.
-func (m *MockAzureClient) ListAzureADAppRoleAssignments(ctx context.Context, servicePrincipalId string, params query0.GraphParams) <-chan client.AzureResult[azure0.AppRoleAssignment] {
+func (m *MockAzureClient) ListAzureADAppRoleAssignments(ctx context.Context, servicePrincipalId string, params query.GraphParams) <-chan client.AzureResult[azure.AppRoleAssignment] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureADAppRoleAssignments", ctx, servicePrincipalId, params)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.AppRoleAssignment])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.AppRoleAssignment])
 	return ret0
 }
 
@@ -117,10 +115,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureADAppRoleAssignments(ctx, servic
 }
 
 // ListAzureADApps mocks base method.
-func (m *MockAzureClient) ListAzureADApps(ctx context.Context, params query0.GraphParams) <-chan client.AzureResult[azure0.Application] {
+func (m *MockAzureClient) ListAzureADApps(ctx context.Context, params query.GraphParams) <-chan client.AzureResult[azure.Application] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureADApps", ctx, params)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.Application])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.Application])
 	return ret0
 }
 
@@ -131,7 +129,7 @@ func (mr *MockAzureClientMockRecorder) ListAzureADApps(ctx, params any) *gomock.
 }
 
 // ListAzureADGroupMembers mocks base method.
-func (m *MockAzureClient) ListAzureADGroupMembers(ctx context.Context, objectId string, params query0.GraphParams) <-chan client.AzureResult[json.RawMessage] {
+func (m *MockAzureClient) ListAzureADGroupMembers(ctx context.Context, objectId string, params query.GraphParams) <-chan client.AzureResult[json.RawMessage] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureADGroupMembers", ctx, objectId, params)
 	ret0, _ := ret[0].(<-chan client.AzureResult[json.RawMessage])
@@ -145,7 +143,7 @@ func (mr *MockAzureClientMockRecorder) ListAzureADGroupMembers(ctx, objectId, pa
 }
 
 // ListAzureADGroupOwners mocks base method.
-func (m *MockAzureClient) ListAzureADGroupOwners(ctx context.Context, objectId string, params query0.GraphParams) <-chan client.AzureResult[json.RawMessage] {
+func (m *MockAzureClient) ListAzureADGroupOwners(ctx context.Context, objectId string, params query.GraphParams) <-chan client.AzureResult[json.RawMessage] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureADGroupOwners", ctx, objectId, params)
 	ret0, _ := ret[0].(<-chan client.AzureResult[json.RawMessage])
@@ -159,10 +157,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureADGroupOwners(ctx, objectId, par
 }
 
 // ListAzureADGroups mocks base method.
-func (m *MockAzureClient) ListAzureADGroups(ctx context.Context, params query0.GraphParams) <-chan client.AzureResult[azure0.Group] {
+func (m *MockAzureClient) ListAzureADGroups(ctx context.Context, params query.GraphParams) <-chan client.AzureResult[azure.Group] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureADGroups", ctx, params)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.Group])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.Group])
 	return ret0
 }
 
@@ -173,10 +171,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureADGroups(ctx, params any) *gomoc
 }
 
 // ListAzureADRoleAssignments mocks base method.
-func (m *MockAzureClient) ListAzureADRoleAssignments(ctx context.Context, params query0.GraphParams) <-chan client.AzureResult[azure0.UnifiedRoleAssignment] {
+func (m *MockAzureClient) ListAzureADRoleAssignments(ctx context.Context, params query.GraphParams) <-chan client.AzureResult[azure.UnifiedRoleAssignment] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureADRoleAssignments", ctx, params)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.UnifiedRoleAssignment])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.UnifiedRoleAssignment])
 	return ret0
 }
 
@@ -187,10 +185,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureADRoleAssignments(ctx, params an
 }
 
 // ListAzureADRoles mocks base method.
-func (m *MockAzureClient) ListAzureADRoles(ctx context.Context, params query0.GraphParams) <-chan client.AzureResult[azure0.Role] {
+func (m *MockAzureClient) ListAzureADRoles(ctx context.Context, params query.GraphParams) <-chan client.AzureResult[azure.Role] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureADRoles", ctx, params)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.Role])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.Role])
 	return ret0
 }
 
@@ -201,7 +199,7 @@ func (mr *MockAzureClientMockRecorder) ListAzureADRoles(ctx, params any) *gomock
 }
 
 // ListAzureADServicePrincipalOwners mocks base method.
-func (m *MockAzureClient) ListAzureADServicePrincipalOwners(ctx context.Context, objectId string, params query0.GraphParams) <-chan client.AzureResult[json.RawMessage] {
+func (m *MockAzureClient) ListAzureADServicePrincipalOwners(ctx context.Context, objectId string, params query.GraphParams) <-chan client.AzureResult[json.RawMessage] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureADServicePrincipalOwners", ctx, objectId, params)
 	ret0, _ := ret[0].(<-chan client.AzureResult[json.RawMessage])
@@ -215,10 +213,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureADServicePrincipalOwners(ctx, ob
 }
 
 // ListAzureADServicePrincipals mocks base method.
-func (m *MockAzureClient) ListAzureADServicePrincipals(ctx context.Context, params query0.GraphParams) <-chan client.AzureResult[azure0.ServicePrincipal] {
+func (m *MockAzureClient) ListAzureADServicePrincipals(ctx context.Context, params query.GraphParams) <-chan client.AzureResult[azure.ServicePrincipal] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureADServicePrincipals", ctx, params)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.ServicePrincipal])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.ServicePrincipal])
 	return ret0
 }
 
@@ -229,10 +227,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureADServicePrincipals(ctx, params 
 }
 
 // ListAzureADTenants mocks base method.
-func (m *MockAzureClient) ListAzureADTenants(ctx context.Context, includeAllTenantCategories bool) <-chan client.AzureResult[azure0.Tenant] {
+func (m *MockAzureClient) ListAzureADTenants(ctx context.Context, includeAllTenantCategories bool) <-chan client.AzureResult[azure.Tenant] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureADTenants", ctx, includeAllTenantCategories)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.Tenant])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.Tenant])
 	return ret0
 }
 
@@ -243,10 +241,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureADTenants(ctx, includeAllTenantC
 }
 
 // ListAzureADUsers mocks base method.
-func (m *MockAzureClient) ListAzureADUsers(ctx context.Context, params query0.GraphParams) <-chan client.AzureResult[azure0.User] {
+func (m *MockAzureClient) ListAzureADUsers(ctx context.Context, params query.GraphParams) <-chan client.AzureResult[azure.User] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureADUsers", ctx, params)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.User])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.User])
 	return ret0
 }
 
@@ -257,10 +255,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureADUsers(ctx, params any) *gomock
 }
 
 // ListAzureAutomationAccounts mocks base method.
-func (m *MockAzureClient) ListAzureAutomationAccounts(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure0.AutomationAccount] {
+func (m *MockAzureClient) ListAzureAutomationAccounts(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure.AutomationAccount] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureAutomationAccounts", ctx, subscriptionId)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.AutomationAccount])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.AutomationAccount])
 	return ret0
 }
 
@@ -271,10 +269,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureAutomationAccounts(ctx, subscrip
 }
 
 // ListAzureContainerApps mocks base method.
-func (m *MockAzureClient) ListAzureContainerApps(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure0.ContainerApp] {
+func (m *MockAzureClient) ListAzureContainerApps(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure.ContainerApp] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureContainerApps", ctx, subscriptionId)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.ContainerApp])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.ContainerApp])
 	return ret0
 }
 
@@ -285,10 +283,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureContainerApps(ctx, subscriptionI
 }
 
 // ListAzureContainerGroups mocks base method.
-func (m *MockAzureClient) ListAzureContainerGroups(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure0.ContainerGroup] {
+func (m *MockAzureClient) ListAzureContainerGroups(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure.ContainerGroup] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureContainerGroups", ctx, subscriptionId)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.ContainerGroup])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.ContainerGroup])
 	return ret0
 }
 
@@ -299,10 +297,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureContainerGroups(ctx, subscriptio
 }
 
 // ListAzureContainerRegistries mocks base method.
-func (m *MockAzureClient) ListAzureContainerRegistries(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure0.ContainerRegistry] {
+func (m *MockAzureClient) ListAzureContainerRegistries(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure.ContainerRegistry] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureContainerRegistries", ctx, subscriptionId)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.ContainerRegistry])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.ContainerRegistry])
 	return ret0
 }
 
@@ -313,7 +311,7 @@ func (mr *MockAzureClientMockRecorder) ListAzureContainerRegistries(ctx, subscri
 }
 
 // ListAzureDeviceRegisteredOwners mocks base method.
-func (m *MockAzureClient) ListAzureDeviceRegisteredOwners(ctx context.Context, objectId string, params query0.GraphParams) <-chan client.AzureResult[json.RawMessage] {
+func (m *MockAzureClient) ListAzureDeviceRegisteredOwners(ctx context.Context, objectId string, params query.GraphParams) <-chan client.AzureResult[json.RawMessage] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureDeviceRegisteredOwners", ctx, objectId, params)
 	ret0, _ := ret[0].(<-chan client.AzureResult[json.RawMessage])
@@ -327,10 +325,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureDeviceRegisteredOwners(ctx, obje
 }
 
 // ListAzureDevices mocks base method.
-func (m *MockAzureClient) ListAzureDevices(ctx context.Context, params query0.GraphParams) <-chan client.AzureResult[azure0.Device] {
+func (m *MockAzureClient) ListAzureDevices(ctx context.Context, params query.GraphParams) <-chan client.AzureResult[azure.Device] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureDevices", ctx, params)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.Device])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.Device])
 	return ret0
 }
 
@@ -341,10 +339,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureDevices(ctx, params any) *gomock
 }
 
 // ListAzureFunctionApps mocks base method.
-func (m *MockAzureClient) ListAzureFunctionApps(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure0.FunctionApp] {
+func (m *MockAzureClient) ListAzureFunctionApps(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure.FunctionApp] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureFunctionApps", ctx, subscriptionId)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.FunctionApp])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.FunctionApp])
 	return ret0
 }
 
@@ -355,10 +353,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureFunctionApps(ctx, subscriptionId
 }
 
 // ListAzureKeyVaults mocks base method.
-func (m *MockAzureClient) ListAzureKeyVaults(ctx context.Context, subscriptionId string, params query0.RMParams) <-chan client.AzureResult[azure0.KeyVault] {
+func (m *MockAzureClient) ListAzureKeyVaults(ctx context.Context, subscriptionId string, params query.RMParams) <-chan client.AzureResult[azure.KeyVault] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureKeyVaults", ctx, subscriptionId, params)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.KeyVault])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.KeyVault])
 	return ret0
 }
 
@@ -369,10 +367,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureKeyVaults(ctx, subscriptionId, p
 }
 
 // ListAzureLogicApps mocks base method.
-func (m *MockAzureClient) ListAzureLogicApps(ctx context.Context, subscriptionId, filter string, top int32) <-chan client.AzureResult[azure0.LogicApp] {
+func (m *MockAzureClient) ListAzureLogicApps(ctx context.Context, subscriptionId, filter string, top int32) <-chan client.AzureResult[azure.LogicApp] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureLogicApps", ctx, subscriptionId, filter, top)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.LogicApp])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.LogicApp])
 	return ret0
 }
 
@@ -383,10 +381,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureLogicApps(ctx, subscriptionId, f
 }
 
 // ListAzureManagedClusters mocks base method.
-func (m *MockAzureClient) ListAzureManagedClusters(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure0.ManagedCluster] {
+func (m *MockAzureClient) ListAzureManagedClusters(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure.ManagedCluster] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureManagedClusters", ctx, subscriptionId)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.ManagedCluster])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.ManagedCluster])
 	return ret0
 }
 
@@ -397,10 +395,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureManagedClusters(ctx, subscriptio
 }
 
 // ListAzureManagementGroupDescendants mocks base method.
-func (m *MockAzureClient) ListAzureManagementGroupDescendants(ctx context.Context, groupId string, top int32) <-chan client.AzureResult[azure0.DescendantInfo] {
+func (m *MockAzureClient) ListAzureManagementGroupDescendants(ctx context.Context, groupId string, top int32) <-chan client.AzureResult[azure.DescendantInfo] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureManagementGroupDescendants", ctx, groupId, top)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.DescendantInfo])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.DescendantInfo])
 	return ret0
 }
 
@@ -411,10 +409,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureManagementGroupDescendants(ctx, 
 }
 
 // ListAzureManagementGroups mocks base method.
-func (m *MockAzureClient) ListAzureManagementGroups(ctx context.Context, skipToken string) <-chan client.AzureResult[azure0.ManagementGroup] {
+func (m *MockAzureClient) ListAzureManagementGroups(ctx context.Context, skipToken string) <-chan client.AzureResult[azure.ManagementGroup] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureManagementGroups", ctx, skipToken)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.ManagementGroup])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.ManagementGroup])
 	return ret0
 }
 
@@ -425,10 +423,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureManagementGroups(ctx, skipToken 
 }
 
 // ListAzureRBACRoleDefinitions mocks base method.
-func (m *MockAzureClient) ListAzureRBACRoleDefinitions(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure0.RBACRoleDefinition] {
+func (m *MockAzureClient) ListAzureRBACRoleDefinitions(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure.RBACRoleDefinition] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureRBACRoleDefinitions", ctx, subscriptionId)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.RBACRoleDefinition])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.RBACRoleDefinition])
 	return ret0
 }
 
@@ -439,10 +437,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureRBACRoleDefinitions(ctx, subscri
 }
 
 // ListAzureRedHatOpenShiftClusters mocks base method.
-func (m *MockAzureClient) ListAzureRedHatOpenShiftClusters(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure0.RedHatOpenShiftCluster] {
+func (m *MockAzureClient) ListAzureRedHatOpenShiftClusters(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure.RedHatOpenShiftCluster] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureRedHatOpenShiftClusters", ctx, subscriptionId)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.RedHatOpenShiftCluster])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.RedHatOpenShiftCluster])
 	return ret0
 }
 
@@ -453,10 +451,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureRedHatOpenShiftClusters(ctx, sub
 }
 
 // ListAzureResourceGroups mocks base method.
-func (m *MockAzureClient) ListAzureResourceGroups(ctx context.Context, subscriptionId string, params query0.RMParams) <-chan client.AzureResult[azure0.ResourceGroup] {
+func (m *MockAzureClient) ListAzureResourceGroups(ctx context.Context, subscriptionId string, params query.RMParams) <-chan client.AzureResult[azure.ResourceGroup] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureResourceGroups", ctx, subscriptionId, params)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.ResourceGroup])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.ResourceGroup])
 	return ret0
 }
 
@@ -467,10 +465,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureResourceGroups(ctx, subscription
 }
 
 // ListAzureServiceFabricClusterApps mocks base method.
-func (m *MockAzureClient) ListAzureServiceFabricClusterApps(ctx context.Context, subscriptionId, resourceGroupName, serviceFabricCluster string) <-chan client.AzureResult[azure0.ServiceFabricClusterApp] {
+func (m *MockAzureClient) ListAzureServiceFabricClusterApps(ctx context.Context, subscriptionId, resourceGroupName, serviceFabricCluster string) <-chan client.AzureResult[azure.ServiceFabricClusterApp] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureServiceFabricClusterApps", ctx, subscriptionId, resourceGroupName, serviceFabricCluster)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.ServiceFabricClusterApp])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.ServiceFabricClusterApp])
 	return ret0
 }
 
@@ -481,10 +479,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureServiceFabricClusterApps(ctx, su
 }
 
 // ListAzureServiceFabricClusters mocks base method.
-func (m *MockAzureClient) ListAzureServiceFabricClusters(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure0.ServiceFabricCluster] {
+func (m *MockAzureClient) ListAzureServiceFabricClusters(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure.ServiceFabricCluster] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureServiceFabricClusters", ctx, subscriptionId)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.ServiceFabricCluster])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.ServiceFabricCluster])
 	return ret0
 }
 
@@ -495,10 +493,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureServiceFabricClusters(ctx, subsc
 }
 
 // ListAzureServiceFabricManagedClusterApps mocks base method.
-func (m *MockAzureClient) ListAzureServiceFabricManagedClusterApps(ctx context.Context, subscriptionId, resourceGroupName, serviceFabricManagedCluster string) <-chan client.AzureResult[azure0.ServiceFabricManagedClusterApp] {
+func (m *MockAzureClient) ListAzureServiceFabricManagedClusterApps(ctx context.Context, subscriptionId, resourceGroupName, serviceFabricManagedCluster string) <-chan client.AzureResult[azure.ServiceFabricManagedClusterApp] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureServiceFabricManagedClusterApps", ctx, subscriptionId, resourceGroupName, serviceFabricManagedCluster)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.ServiceFabricManagedClusterApp])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.ServiceFabricManagedClusterApp])
 	return ret0
 }
 
@@ -509,10 +507,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureServiceFabricManagedClusterApps(
 }
 
 // ListAzureServiceFabricManagedClusters mocks base method.
-func (m *MockAzureClient) ListAzureServiceFabricManagedClusters(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure0.ServiceFabricManagedCluster] {
+func (m *MockAzureClient) ListAzureServiceFabricManagedClusters(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure.ServiceFabricManagedCluster] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureServiceFabricManagedClusters", ctx, subscriptionId)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.ServiceFabricManagedCluster])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.ServiceFabricManagedCluster])
 	return ret0
 }
 
@@ -523,10 +521,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureServiceFabricManagedClusters(ctx
 }
 
 // ListAzureSpringAppServices mocks base method.
-func (m *MockAzureClient) ListAzureSpringAppServices(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure0.SpringAppService] {
+func (m *MockAzureClient) ListAzureSpringAppServices(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure.SpringAppService] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureSpringAppServices", ctx, subscriptionId)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.SpringAppService])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.SpringAppService])
 	return ret0
 }
 
@@ -537,10 +535,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureSpringAppServices(ctx, subscript
 }
 
 // ListAzureSpringApps mocks base method.
-func (m *MockAzureClient) ListAzureSpringApps(ctx context.Context, subscriptionId, resourceGroupName, springAppServiceName string) <-chan client.AzureResult[azure0.SpringApp] {
+func (m *MockAzureClient) ListAzureSpringApps(ctx context.Context, subscriptionId, resourceGroupName, springAppServiceName string) <-chan client.AzureResult[azure.SpringApp] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureSpringApps", ctx, subscriptionId, resourceGroupName, springAppServiceName)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.SpringApp])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.SpringApp])
 	return ret0
 }
 
@@ -551,10 +549,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureSpringApps(ctx, subscriptionId, 
 }
 
 // ListAzureStorageAccounts mocks base method.
-func (m *MockAzureClient) ListAzureStorageAccounts(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure0.StorageAccount] {
+func (m *MockAzureClient) ListAzureStorageAccounts(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure.StorageAccount] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureStorageAccounts", ctx, subscriptionId)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.StorageAccount])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.StorageAccount])
 	return ret0
 }
 
@@ -565,10 +563,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureStorageAccounts(ctx, subscriptio
 }
 
 // ListAzureStorageContainers mocks base method.
-func (m *MockAzureClient) ListAzureStorageContainers(ctx context.Context, subscriptionId, resourceGroupName, saName, filter, includeDeleted, maxPageSize string) <-chan client.AzureResult[azure0.StorageContainer] {
+func (m *MockAzureClient) ListAzureStorageContainers(ctx context.Context, subscriptionId, resourceGroupName, saName, filter, includeDeleted, maxPageSize string) <-chan client.AzureResult[azure.StorageContainer] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureStorageContainers", ctx, subscriptionId, resourceGroupName, saName, filter, includeDeleted, maxPageSize)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.StorageContainer])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.StorageContainer])
 	return ret0
 }
 
@@ -579,10 +577,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureStorageContainers(ctx, subscript
 }
 
 // ListAzureSubscriptions mocks base method.
-func (m *MockAzureClient) ListAzureSubscriptions(ctx context.Context) <-chan client.AzureResult[azure0.Subscription] {
+func (m *MockAzureClient) ListAzureSubscriptions(ctx context.Context) <-chan client.AzureResult[azure.Subscription] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureSubscriptions", ctx)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.Subscription])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.Subscription])
 	return ret0
 }
 
@@ -607,10 +605,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureUnifiedRoleEligibilityScheduleIn
 }
 
 // ListAzureVMScaleSets mocks base method.
-func (m *MockAzureClient) ListAzureVMScaleSets(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure0.VMScaleSet] {
+func (m *MockAzureClient) ListAzureVMScaleSets(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure.VMScaleSet] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureVMScaleSets", ctx, subscriptionId)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.VMScaleSet])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.VMScaleSet])
 	return ret0
 }
 
@@ -621,10 +619,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureVMScaleSets(ctx, subscriptionId 
 }
 
 // ListAzureVirtualMachines mocks base method.
-func (m *MockAzureClient) ListAzureVirtualMachines(ctx context.Context, subscriptionId string, params query0.RMParams) <-chan client.AzureResult[azure0.VirtualMachine] {
+func (m *MockAzureClient) ListAzureVirtualMachines(ctx context.Context, subscriptionId string, params query.RMParams) <-chan client.AzureResult[azure.VirtualMachine] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureVirtualMachines", ctx, subscriptionId, params)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.VirtualMachine])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.VirtualMachine])
 	return ret0
 }
 
@@ -635,10 +633,10 @@ func (mr *MockAzureClientMockRecorder) ListAzureVirtualMachines(ctx, subscriptio
 }
 
 // ListAzureWebApps mocks base method.
-func (m *MockAzureClient) ListAzureWebApps(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure0.WebApp] {
+func (m *MockAzureClient) ListAzureWebApps(ctx context.Context, subscriptionId string) <-chan client.AzureResult[azure.WebApp] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListAzureWebApps", ctx, subscriptionId)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.WebApp])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.WebApp])
 	return ret0
 }
 
@@ -663,10 +661,10 @@ func (mr *MockAzureClientMockRecorder) ListRoleAssignmentPolicies(ctx, params an
 }
 
 // ListRoleAssignmentsForResource mocks base method.
-func (m *MockAzureClient) ListRoleAssignmentsForResource(ctx context.Context, resourceId, filter, tenantId string) <-chan client.AzureResult[azure0.RoleAssignment] {
+func (m *MockAzureClient) ListRoleAssignmentsForResource(ctx context.Context, resourceId, filter, tenantId string) <-chan client.AzureResult[azure.RoleAssignment] {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ListRoleAssignmentsForResource", ctx, resourceId, filter, tenantId)
-	ret0, _ := ret[0].(<-chan client.AzureResult[azure0.RoleAssignment])
+	ret0, _ := ret[0].(<-chan client.AzureResult[azure.RoleAssignment])
 	return ret0
 }
 
@@ -677,10 +675,10 @@ func (mr *MockAzureClientMockRecorder) ListRoleAssignmentsForResource(ctx, resou
 }
 
 // TenantInfo mocks base method.
-func (m *MockAzureClient) TenantInfo() azure0.Tenant {
+func (m *MockAzureClient) TenantInfo() azure.Tenant {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "TenantInfo")
-	ret0, _ := ret[0].(azure0.Tenant)
+	ret0, _ := ret[0].(azure.Tenant)
 	return ret0
 }
 

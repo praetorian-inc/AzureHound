@@ -9,13 +9,13 @@ import (
 	"slices"
 	"time"
 
-	"github.com/bloodhoundad/azurehound/v2/client"
-	"github.com/bloodhoundad/azurehound/v2/client/query"
-	"github.com/bloodhoundad/azurehound/v2/enums"
-	"github.com/bloodhoundad/azurehound/v2/models"
-	"github.com/bloodhoundad/azurehound/v2/models/azure"
-	"github.com/bloodhoundad/azurehound/v2/panicrecovery"
-	"github.com/bloodhoundad/azurehound/v2/pipeline"
+	"github.com/praetorian-inc/AzureHound/v2/client"
+	"github.com/praetorian-inc/AzureHound/v2/client/query"
+	"github.com/praetorian-inc/AzureHound/v2/enums"
+	"github.com/praetorian-inc/AzureHound/v2/models"
+	"github.com/praetorian-inc/AzureHound/v2/models/azure"
+	"github.com/praetorian-inc/AzureHound/v2/panicrecovery"
+	"github.com/praetorian-inc/AzureHound/v2/pipeline"
 	"github.com/spf13/cobra"
 )
 

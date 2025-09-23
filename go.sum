@@ -1,5 +1,3 @@
-github.com/bloodhoundad/azurehound/v2 v2.6.0 h1:WrrfhD/TnU82rvF5U8niIiB8G/9Kc9bqF4D8XiBNvO8=
-github.com/bloodhoundad/azurehound/v2 v2.6.0/go.mod h1:wlBfwHfOQiAfPuH9xPK02qAnjC/dL+IoJ7unPicFzGM=
 github.com/chzyer/logex v1.1.10/go.mod h1:+Ywpsq7O8HXn0nuIou7OrIPyXbp3wmkHB+jjWRnGsAI=
 github.com/chzyer/logex v1.2.1 h1:XHDu3E6q+gdHgsdTPH6ImJMIp436vR6MPtH8gP05QzM=
 github.com/chzyer/logex v1.2.1/go.mod h1:JLbx6lG2kDbNRFnfkgvh4eRJRPX1QCoOIWomwysCBrQ=
