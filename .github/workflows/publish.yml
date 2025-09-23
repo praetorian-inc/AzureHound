@@ -45,18 +45,18 @@ jobs:
           name: azurehound-bin-${{ matrix.os }}-${{ matrix.arch }}
           path: azurehound*
 
-      - name: Zip
-        run: 7z a -tzip -mx9 ${{ env.FILE_NAME }}.zip azurehound*
+      - name: Archive
+        run: tar -czf ${{ env.FILE_NAME }}.tar.gz azurehound*
 
       - name: Compute Checksum
-        run: sha256sum ${{ env.FILE_NAME }}.zip > ${{ env.FILE_NAME }}.zip.sha256
+        run: sha256sum ${{ env.FILE_NAME }}.tar.gz > ${{ env.FILE_NAME }}.tar.gz.sha256
 
       - name: Upload Release
         uses: softprops/action-gh-release@v1
         with:
           files: |
-            ${{ env.FILE_NAME }}.zip
-            ${{ env.FILE_NAME }}.zip.sha256
+            ${{ env.FILE_NAME }}.tar.gz
+            ${{ env.FILE_NAME }}.tar.gz.sha256
 
   sign:
     runs-on: ubuntu-22.04 # INFO: https://docs.digicert.com/en/digicert-keylocker/code-signing/sign-with-third-party-signing-tools/windows-applications/sign-authenticode-files-with-osslsigncode-using-openssl-pkcs11-engine.html#a-note-for-ubuntu-users-488674
@@ -135,18 +135,18 @@ jobs:
             osslsigncode verify -CAfile cert-chain.pem "$artifact"
           done
 
-      - name: Zip Signed Executables
+      - name: Archive Signed Executables
         run: |
-          mkdir zipped
-          7z a -tzip -mx9 zipped/${{ env.FILE_NAME }}.zip signed/*
+          mkdir archived
+          tar -czf archived/${{ env.FILE_NAME }}.tar.gz -C signed .
 
-      - name: Checksum Zipped Files
+      - name: Checksum Archived Files
         run: |
-          sha256sum zipped/${{ env.FILE_NAME }}.zip > zipped/${{ env.FILE_NAME }}.zip.sha256
+          sha256sum archived/${{ env.FILE_NAME }}.tar.gz > archived/${{ env.FILE_NAME }}.tar.gz.sha256
 
       - name: Upload Artifacts to S3
         run: |
-          aws s3 cp --recursive zipped/ s3://${{ secrets.BHE_AWS_BUCKET }}
+          aws s3 cp --recursive archived/ s3://${{ secrets.BHE_AWS_BUCKET }}
 
   containerize:
     runs-on: ubuntu-latest

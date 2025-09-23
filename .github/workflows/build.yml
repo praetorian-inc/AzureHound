@@ -103,18 +103,23 @@ jobs:
           cache: true
 
       - name: Build
-        run: 'go build -ldflags="-s -w -X github.com/praetorian-inc/AzureHound/v2/constants.Version=v0.0.0-rolling+${{ github.sha }}"'
+        run: |
+          if [ "${{ matrix.os }}" = "windows" ]; then
+            go build -o azurehound.exe -ldflags="-s -w -X github.com/praetorian-inc/AzureHound/v2/constants.Version=v0.0.0-rolling+${{ github.sha }}"
+          else
+            go build -o azurehound -ldflags="-s -w -X github.com/praetorian-inc/AzureHound/v2/constants.Version=v0.0.0-rolling+${{ github.sha }}"
+          fi
         env:
           GOOS: ${{ matrix.os }}
           GOARCH: ${{ matrix.arch }}
 
-      - name: Zip
+      - name: Archive
         if: "! startsWith(github.event_name, 'pull_request')"
-        run: 7z a -tzip -mx9 azurehound-${{ matrix.os }}-${{ matrix.arch }}.zip azurehound*
+        run: tar -czf azurehound-${{ matrix.os }}-${{ matrix.arch }}.tar.gz azurehound*
 
       - name: Compute Checksum
         if: "! startsWith(github.event_name, 'pull_request')"
-        run: sha256sum azurehound-${{ matrix.os }}-${{ matrix.arch }}.zip > azurehound-${{ matrix.os }}-${{ matrix.arch }}.zip.sha256
+        run: sha256sum azurehound-${{ matrix.os }}-${{ matrix.arch }}.tar.gz > azurehound-${{ matrix.os }}-${{ matrix.arch }}.tar.gz.sha256
 
       - name: Update Rolling Release
         if: "! startsWith(github.event_name, 'pull_request')"
@@ -124,8 +129,8 @@ jobs:
           tag_name: rolling
           prerelease: true
           files: |
-            azurehound-${{ matrix.os }}-${{ matrix.arch }}.zip
-            azurehound-${{ matrix.os }}-${{ matrix.arch }}.zip.sha256
+            azurehound-${{ matrix.os }}-${{ matrix.arch }}.tar.gz
+            azurehound-${{ matrix.os }}-${{ matrix.arch }}.tar.gz.sha256
           body: |
             Rolling release of AzureHound compiled from source (${{ github.sha }})
             This is automatically kept up-to-date with the `${{ github.ref_name }}` ${{ github.ref_type }}
